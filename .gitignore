@@ -4,7 +4,6 @@ zig-out/
 zig-cache/
 
 # IDE and editors
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -57,3 +56,4 @@ benchmark-results.md
 
 *.zon
 !build.zig.zon
+config.bat
