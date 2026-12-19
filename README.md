@@ -14,8 +14,6 @@
 <a href="https://github.com/muhammad-fiaz/zon.zig/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/zon.zig/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/zon.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/zon.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-💖-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://github.com/muhammad-fiaz/zon.zig/releases"><img src="https://img.shields.io/github/downloads/muhammad-fiaz/zon.zig/total?label=Downloads&logo=github" alt="Downloads"></a>
 <a href="https://hits.sh/muhammad-fiaz/zon.zig/"><img src="https://hits.sh/muhammad-fiaz/zon.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
 
@@ -26,6 +24,7 @@
 <a href="https://muhammad-fiaz.github.io/zon.zig/guide/getting-started">Quick Start</a> |
 <a href="https://muhammad-fiaz.github.io/zon.zig/guide/allocators">Allocators</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
@@ -38,7 +37,7 @@ A **document-based** ZON (Zig Object Notation) library for Zig, designed for con
 - For **logging** support, check out **[logly.zig](https://github.com/muhammad-fiaz/logly.zig)**.
 - For **data validation and serialization** support, check out **[zigantic](https://github.com/muhammad-fiaz/zigantic)**.
 - For **HTTP Server/Client** support, check out **[httpx.zig](https://github.com/muhammad-fiaz/httpx.zig)**.
-- For **ZON file format** support, check out **[zon.zig](https://github.com/muhammad-fiaz/zon.zig)** 
+- For **ZON file format** support, check out **[zon.zig](https://github.com/muhammad-fiaz/zon.zig)**
 - For **Args Parsing** support, check out **[args.zig](https://github.com/muhammad-fiaz/args.zig)**.
 
 **If you find `zon.zig` useful, please give it a star!**
@@ -143,10 +142,10 @@ A **document-based** ZON (Zig Object Notation) library for Zig, designed for con
 
 | Platform         | 32-bit | 64-bit    | ARM                        | Status       |
 | ---------------- | ------ | --------- | -------------------------- | ------------ |
-| **Windows**      | ✅ x86 | ✅ x86_64 | -                          | Full support |
-| **Linux**        | ✅ x86 | ✅ x86_64 | ✅ aarch64                 | Full support |
-| **macOS**        | ✅ x86 | ✅ x86_64 | ✅ aarch64 (Apple Silicon) | Full support |
-| **Freestanding** | ✅ x86 | ✅ x86_64 | ✅ aarch64, arm, riscv64   | Full support |
+| **Windows** | x86 | x86_64 | - | Full support |
+| **Linux** | x86 | x86_64 | aarch64 | Full support |
+| **macOS** | x86 | x86_64 | aarch64 (Apple Silicon) | Full support |
+| **Freestanding** | x86 | x86_64 | aarch64, arm, riscv64 | Full support |
 
 </details>
 
@@ -156,7 +155,7 @@ A **document-based** ZON (Zig Object Notation) library for Zig, designed for con
 
 ### Zig 0.17.0 or newer
 
-Current version: 0.0.6 — requires Zig 0.17.0+.
+Current version: 0.0.6 - requires Zig 0.17.0+.
 
 ```bash
 zig fetch --save https://github.com/muhammad-fiaz/zon.zig/archive/refs/tags/0.0.6.tar.gz
@@ -191,8 +190,8 @@ Then in your `build.zig`:
 
 ```zig
 const zon_dep = b.dependency("zon", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("zon", zon_dep.module("zon"));
 ```
@@ -206,28 +205,27 @@ const std = @import("std");
 const zon = @import("zon");
 
 pub fn main() !void {
-    var da = std.heap.DebugAllocator(.{}){};
-    defer _ = da.deinit();
-    const allocator = da.allocator();
+ var da = std.heap.DebugAllocator(.{}){};
+ defer _ = da.deinit();
+ const allocator = da.allocator();
 
+ // Create a new ZON document
+ var doc = zon.create(allocator);
+ defer doc.deinit();
 
-    // Create a new ZON document
-    var doc = zon.create(allocator);
-    defer doc.deinit();
+ // Set values
+ try doc.setString("name", "myapp");
+ try doc.setBool("private", true);
+ try doc.setInt("port", 8080);
 
-    // Set values
-    try doc.setString("name", "myapp");
-    try doc.setBool("private", true);
-    try doc.setInt("port", 8080);
+ // Nested paths - auto-creates intermediate objects
+ try doc.setString("dependencies.http.path", "../http");
 
-    // Nested paths - auto-creates intermediate objects
-    try doc.setString("dependencies.http.path", "../http");
+ // Read values
+ std.debug.print("Name: {s}\n", .{doc.getString("name").?});
 
-    // Read values
-    std.debug.print("Name: {s}\n", .{doc.getString("name").?});
-
-    // Save to file
-    try doc.saveAs("config.zon");
+ // Save to file
+ try doc.saveAs("config.zon");
 }
 ```
 
@@ -239,24 +237,24 @@ zon.zig fully supports the `build.zig.zon` format:
 
 ```zig
 .{
-    .name = .zon,                        // Identifier as value
-    .version = "0.0.6",                  // String
-    .fingerprint = 0xee480fa30d50cbf6,   // Multi-bit hex handled as i128
-    .minimum_zig_version = "0.17.0",
-    .paths = .{                          // Array of strings
-        "build.zig",
-        "build.zig.zon",
-        "src",
-        "examples",
-        "README.md",
-        "LICENSE",
-    },
-    .dependencies = .{                    // Nested objects
-        .http = .{
-            .url = "https://example.com",
-            .hash = "abc123",
-        },
-    },
+ .name = .zon, // Identifier as value
+ .version = "0.0.6", // String
+ .fingerprint = 0xee480fa30d50cbf6, // Multi-bit hex handled as i128
+ .minimum_zig_version = "0.17.0",
+ .paths = .{ // Array of strings
+ "build.zig",
+ "build.zig.zon",
+ "src",
+ "examples",
+ "README.md",
+ "LICENSE",
+ },
+ .dependencies = .{ // Nested objects
+ .http = .{
+ .url = "https://example.com",
+ .hash = "abc123",
+ },
+ },
 }
 ```
 
@@ -268,14 +266,14 @@ zon.zig fully supports the `build.zig.zon` format:
 
 ```zig
 const source =
-    \\.{
-    \\    .name = .my_package,
-    \\    .version = "0.1.0",
-    \\    .paths = .{
-    \\        "build.zig",
-    \\        "src",
-    \\    },
-    \\}
+ \\.{
+ \\ .name = .my_package,
+ \\ .version = "0.1.0",
+ \\ .paths = .{
+ \\ "build.zig",
+ \\ "src",
+ \\ },
+ \\}
 ;
 
 var doc = try zon.parse(allocator, source);
@@ -536,7 +534,6 @@ zig fmt src/ examples/
 
 Full documentation: **https://muhammad-fiaz.github.io/zon.zig/**
 
-
 ---
 
 ## Benchmarks
@@ -667,3 +664,7 @@ MIT License - see [LICENSE](LICENSE).
 - **Repository**: https://github.com/muhammad-fiaz/zon.zig
 - **Issues**: https://github.com/muhammad-fiaz/zon.zig/issues
 - **Releases**: https://github.com/muhammad-fiaz/zon.zig/releases
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
