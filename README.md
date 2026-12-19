@@ -16,6 +16,7 @@
 <a href="https://github.com/muhammad-fiaz/zon.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/zon.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
 <a href="https://github.com/muhammad-fiaz/zon.zig/releases"><img src="https://img.shields.io/github/downloads/muhammad-fiaz/zon.zig/total?label=Downloads&logo=github" alt="Downloads"></a>
 <a href="https://hits.sh/muhammad-fiaz/zon.zig/"><img src="https://hits.sh/muhammad-fiaz/zon.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A simple, direct Zig library for reading and writing ZON (Zig Object Notation) files.</em></p>
 
@@ -24,7 +25,6 @@
 <a href="https://muhammad-fiaz.github.io/zon.zig/guide/getting-started">Quick Start</a> |
 <a href="https://muhammad-fiaz.github.io/zon.zig/guide/allocators">Allocators</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
